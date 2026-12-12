@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+/* Design tokens — see docs/design-notes.md */
+@theme {
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+
+  --color-forest: #0f3d33;
+  --color-pine: #1c5a4b;
+  --color-mint: #e8f4ec;
+  --color-paper: #f6f8f4;
+  --color-ink: #17211d;
+  --color-moss: #5f6f68;
+  --color-ember: #b4472c;
+  --color-ember-soft: #fbe9e3;
+  --color-line: #e3e8e4;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+  }
+
+  body {
+    @apply bg-paper text-ink antialiased;
+    font-variant-numeric: tabular-nums;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-pine;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+}
+
+/* The ticket stub's perforated tear line between the details and the price strip. */
+@utility tear-line {
+  background-image: linear-gradient(to right, var(--color-line) 50%, transparent 50%);
+  background-size: 10px 1px;
+  background-repeat: repeat-x;
+  height: 1px;
+}

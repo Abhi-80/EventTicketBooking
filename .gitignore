@@ -1,0 +1,15 @@
+# Dependencies and build output
+node_modules/
+dist/
+coverage/
+
+# Local databases (SQLite files are created by `prisma migrate dev` / tests)
+*.db
+*.db-journal
+
+# Local environment
+.env
+
+# Local tooling scratch
+.superpowers/
+.playwright-mcp/
